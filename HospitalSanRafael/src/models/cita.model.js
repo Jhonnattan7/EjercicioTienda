@@ -1,5 +1,3 @@
-// Modelo de Cita
-// id, paciente, médico, fecha y hora, motivo, estado, departamento
 const { Schema, model } = require('mongoose');
 
 const CitaSchema = new Schema({

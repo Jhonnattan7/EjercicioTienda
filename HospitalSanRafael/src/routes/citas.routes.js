@@ -1,13 +1,9 @@
-// Rutas de Citas
-// Ej: POST /citas, PATCH/PUT /citas/:id/estado
-// GET /citas/hoy?
-const { Router } = require('express');
-const router = Router();
-const { agendarCita, transicionEstado, getCitasAvanzado } = require('../controllers/citas.controller');
+const express = require('express');
+const router = express.Router();
+const citasController = require('../controllers/citas.controller');
 
-router.route('/')
-    .post(agendarCita)
-    .get(getCitasAvanzado);
-router.patch('/:id/transicion', transicionEstado);
+router.post('/', citasController.agendarCita);
+router.get('/', citasController.getCitasAvanzado); 
+router.patch('/:id/transicion', citasController.transicionEstado);
 
 module.exports = router;
